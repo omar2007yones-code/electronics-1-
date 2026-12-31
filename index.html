@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -74,7 +75,7 @@
       color: var(--text);
       background-color: var(--bg);
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      /* instant 1-frame theme switch */
     }
 
     /* Calm Electronic PCB Circuit Background */
@@ -104,8 +105,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--card-solid);
       border-radius: 18px;
     }
 
@@ -118,8 +118,7 @@
     .nav-bar {
       background: var(--nav-bg);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      /* crisp fast header */
     }
 
     .btn-primary {
@@ -282,7 +281,7 @@
       position: fixed;
       inset: 0;
       background: rgba(5, 5, 10, 0.72);
-      backdrop-filter: blur(6px);
+      /* fast overlay */
       z-index: 60;
       display: flex;
       align-items: center;
@@ -326,26 +325,24 @@
       100% { transform: scale(1); }
     }
     body::before {
-      animation: pcbPulse 28s linear infinite;
+      will-change: auto;
     }
     .ambient-orb {
       position: fixed;
       border-radius: 999px;
-      filter: blur(85px);
       pointer-events: none;
       z-index: 0;
-      animation: glowFloat 12s ease-in-out infinite;
+      opacity: 0.7;
     }
     .ambient-orb-1 {
-      width: 340px; height: 340px;
-      top: -90px; right: -80px;
-      background: var(--accent-soft);
+      width: 460px; height: 460px;
+      top: -120px; right: -110px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
     }
     .ambient-orb-2 {
-      width: 300px; height: 300px;
-      bottom: -80px; left: -60px;
-      background: var(--accent-soft);
-      animation-delay: -6s;
+      width: 420px; height: 420px;
+      bottom: -110px; left: -100px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
     }
     section:not(.hidden) {
       animation: viewIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -393,7 +390,7 @@
       box-shadow: 0 10px 28px var(--accent-glow);
     }
     .btn-primary.pulse-cta {
-      animation: neonBreath 3.2s ease-in-out infinite;
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
     .diagram-frame {
       background: #ffffff;
@@ -487,6 +484,16 @@
       border-color: rgba(244,63,94,0.3);
     }
 
+
+    /* Smooth GPU-only theme toggle icons */
+    #theme-icon { position: relative; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
+    #theme-icon svg { position: absolute; inset: 0; transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), opacity 0.18s ease; }
+    [data-theme="dark"] #theme-icon .ico-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+    [data-theme="dark"] #theme-icon .ico-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+    [data-theme="light"] #theme-icon .ico-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+    [data-theme="light"] #theme-icon .ico-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+    #theme-toggle:active { transform: scale(0.94); }
+
   </style>
 </head>
 <body>
@@ -527,7 +534,7 @@
           <span class="hidden sm:inline">App</span>
         </button>
         <button id="theme-toggle" class="btn-ghost px-2.5 py-1.5 text-xs flex items-center gap-1.5" title="Switch Theme (Pink/Black ↔ White/Sky)">
-          <span id="theme-icon" class="inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span id="theme-icon"><svg class="ico-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
           <span id="theme-label" class="hidden sm:inline">Light</span>
         </button>
         <button id="mobile-menu-btn" class="md:hidden btn-ghost p-2" title="Menu" aria-label="Menu">
@@ -859,15 +866,14 @@
           <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>
         </span>
         <div>
-          <h3 class="font-extrabold text-base">Install Electronics 1 App</h3>
-          <p class="text-[11px]" style="color:var(--text-muted)">Add to Home Screen with Electronics Icon</p>
+          <h3 class="font-extrabold text-base">Install Electronics 1</h3>
         </div>
       </div>
       <button id="install-modal-close" class="btn-ghost px-2.5 py-1 text-xs">✕</button>
     </div>
     <button id="native-install-trigger" class="btn-primary w-full py-2.5 text-sm hidden">Install Now</button>
     <div class="soft-panel p-4 space-y-2 text-xs ar leading-relaxed">
-      <div><strong>📱 Android (Chrome):</strong> دوس على التلات نقط <strong>⋮</strong> فوق → اختار <strong>Add to Home screen / Install app</strong>. هينزل بأيقونة الشريحة الإلكترونية.</div>
+      <div><strong>📱 Android (Chrome):</strong> دوس على التلات نقط <strong>⋮</strong> فوق → اختار <strong>Add to Home screen / Install app</strong>.</div>
       <div><strong>🍏 iPhone (Safari):</strong> دوس على زرار <strong>Share (↑)</strong> تحت → اختار <strong>Add to Home Screen</strong> → ثم <strong>Add</strong>.</div>
     </div>
   </div>
@@ -1121,13 +1127,16 @@ function showToast(msg) {
 }
 
 // ===== THEME =====
-function applyTheme(t) {
+function applyTheme(t, skipSave) {
   state.theme = t;
   document.documentElement.setAttribute('data-theme', t);
-  document.getElementById('theme-icon').innerHTML = t === 'dark' ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  document.getElementById('theme-label').textContent = t === 'dark' ? 'Light' : 'Dark';
-  document.getElementById('meta-theme-color').content = t === 'dark' ? '#09090f' : '#f1f9ff';
-  saveState();
+  const lbl = document.getElementById('theme-label');
+  if (lbl) lbl.textContent = t === 'dark' ? 'Light' : 'Dark';
+  const meta = document.getElementById('meta-theme-color');
+  if (meta) meta.content = t === 'dark' ? '#09090f' : '#f1f9ff';
+  if (!skipSave) {
+    setTimeout(() => { try { saveState(); } catch (_) {} }, 0);
+  }
 }
 document.getElementById('theme-toggle').addEventListener('click', () => {
   applyTheme(state.theme === 'dark' ? 'light' : 'dark');
@@ -2378,6 +2387,36 @@ if ('serviceWorker' in navigator && _swHostOk) {
   });
 }
 
+
+// Hide Install button automatically once opened as an installed standalone app
+function isRunningStandalone() {
+  try {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+           window.matchMedia('(display-mode: fullscreen)').matches ||
+           window.navigator.standalone === true;
+  } catch (_) {
+    return false;
+  }
+}
+function syncInstallBtnVisibility() {
+  const btn = document.getElementById('install-btn');
+  if (!btn) return;
+  if (isRunningStandalone()) {
+    btn.classList.add('hidden');
+  } else {
+    btn.classList.remove('hidden');
+  }
+}
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('install-btn');
+  if (btn) btn.classList.add('hidden');
+  const modal = document.getElementById('install-modal');
+  if (modal) modal.classList.add('hidden');
+  deferredPrompt = null;
+  showToast('تم تثبيت البرنامج بنجاح ✅');
+});
+syncInstallBtnVisibility();
+
 // ===== INIT =====
 applyTheme(state.theme || 'dark');
 rebuildMcqOrder();
@@ -2388,3 +2427,4 @@ showView(_initView);
 </script>
 </body>
 </html>
+```
